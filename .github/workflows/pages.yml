@@ -22,8 +22,12 @@ jobs:
       - run: |
           sudo apt-get update
           sudo apt-get install -y librsvg2-bin
-          mkdir -p dist
-          cp index.html icon.svg manifest.webmanifest sw.js dist/
+          mkdir -p dist/scenes
+          cp index.html icon.svg forest.svg manifest.webmanifest sw.js dist/
+          for scene in bench lake cabin campfire waterfall lookout; do
+            test -s "scenes/$scene.webp"
+            cp "scenes/$scene.webp" dist/scenes/
+          done
           rsvg-convert -w 192 -h 192 icon.svg -o dist/icon-192.png
           rsvg-convert -w 512 -h 512 icon.svg -o dist/icon-512.png
       - uses: actions/upload-pages-artifact@v3
